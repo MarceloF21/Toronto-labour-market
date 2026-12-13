@@ -1,23 +1,21 @@
-# Job Search Quant
+# Toronto labour market analysis
 
-**Quant-style analysis of a student's job search in Toronto.** Official labour-market data, effective-wage pricing, portfolio choice, Bayesian success rates and Monte Carlo, applied to a real problem: which part-time jobs are actually worth taking alongside a main job and a degree.
+**Marcelo Farez · Toronto Metropolitan University · Applied economics**
 
-**Author:** Marcelo Farez, Economics & Finance, Toronto Metropolitan University
-**Stack:** Python, NumPy, scikit-learn, SQLite, Matplotlib
+What changed in Toronto job ads when Ontario raised its minimum wage? Among hourly postings, the share advertising exactly $17.95 rose from **2.2% in September to 8.3% in October 2026**. These are advertised rates. The comparison cannot establish what employers actually paid or isolate the effect of the policy.
 
-[![CI](https://github.com/MarceloF21/quant-trading-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/MarceloF21/quant-trading-platform/actions/workflows/ci.yml)
+[Portfolio](https://github.com/MarceloF21) · [Research brief](docs/data/toronto_labour_2026-10.md) · [Results in JSON](docs/data/toronto_labour_2026-10.json) · [Wage calculations](job_search_quant/labour.py)
+
+| Hourly ads | September | October |
+|---|---:|---:|
+| At $17.60 | 207 of 2,378 | 62 of 2,396 |
+| At $17.95 | 53 of 2,378 | 200 of 2,396 |
+
+Of 3,168 October postings, 3,141 had usable pay data. Median hourly-equivalent pay was **$26.95**. The second part of this project uses commute time and shift length to compare job offers.
+
+[![CI](https://github.com/MarceloF21/job-search-quant/actions/workflows/ci.yml/badge.svg)](https://github.com/MarceloF21/job-search-quant/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12%20%7C%203.13-blue)
 ![Licence](https://img.shields.io/badge/licence-MIT-green)
-
-## At a glance
-
-| | Finding | Evidence |
-|---|---|---|
-| 💵 | **The minimum-wage increase showed up in job ads within a month.** Toronto postings advertising exactly the old $17.60 fell from 8.7% to 2.6% of hourly ads, and postings at the new $17.95 rose from 2.2% to 8.3%. 3.6% of October postings still advertised less than the new minimum. | 4,774 hourly-quoted Job Bank postings, September–October 2026 |
-| 🎓 | **Training pays.** Median posted pay rises from $20.00 (no formal education) and $21.00 (high school) to $36.00 (college) and $45.01 (university). | 3,141 priced Toronto postings, October 2026 |
-| 🚇 | **Commuting is a hidden pay cut.** On the $21.00 entry-level median, a 6-hour shift with a 45-minute commute each way pays **$16.80 per hour of time spent**, 20% less than posted. | Effective-wage model on official data |
-| 🌙 | **Entry-level work happens at night and on weekends.** 45% of entry-level postings ask for evenings, 26% for weekends and 10% for nights. | 322 entry-level postings |
-| 📈 | **The best posted rate isn't the best deal.** A $23/hour catering job is worth $17.68/hour in practice, yet it still tops my shortlist of 9 real postings. | Shortlist case study |
 
 ## 1. Toronto's labour market: official open data
 
@@ -180,6 +178,6 @@ tests/               pytest suite
 - **Some pay figures are converted:** annual and daily pay become hourly using stated or default hours (40 a week, 8 a day). Details are in [DATA.md](DATA.md).
 - **The shortlist analysis rests on my own commute estimates** and assumed hours for casual work, all flagged. The commute-tax grid shows how the results move with them.
 - **The priors are assumptions.** With few applications they matter, and they can be changed in `odds.py`.
-- **History:** versions 1–2 of this repository were a stock backtester, still in the git history. The repository name predates version 3.
+- [Earlier trading research](https://github.com/MarceloF21/job-search-quant/tree/b0a8a986aca8738ef85dfeccc84ce2f8118e2648) is preserved separately from this analysis.
 
 Contains information licensed under the Open Government Licence – Canada. Code under the [MIT licence](LICENSE).
