@@ -3,22 +3,22 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "job-search-quant"
+name = "toronto-labour-market"
 version = "3.1.0"
-description = "Quant-style analysis of a student job search in Toronto: official Job Bank open data, effective-wage pricing, portfolio choice, Bayesian success rates and Monte Carlo."
+description = "Toronto wage distributions and wage clustering in Canadian Job Bank postings."
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Marcelo Farez" }]
-dependencies = ["numpy>=1.26", "scikit-learn>=1.4", "matplotlib>=3.9"]
+dependencies = ["numpy>=1.26", "matplotlib>=3.9"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [project.scripts]
-jsq = "job_search_quant.cli:main"
+toronto-labour = "toronto_labour.cli:main"
 
 [tool.setuptools]
-packages = ["job_search_quant"]
+packages = ["toronto_labour"]
 
 [tool.ruff]
 line-length = 120

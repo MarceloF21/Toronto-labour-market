@@ -4,7 +4,7 @@
 
 Among hourly Job Bank postings in the City of Toronto, the share listing a minimum of **$17.95** rose from **2.2% in September to 8.3% in October 2026**. The share at the previous minimum of $17.60 fell from 8.7% to 2.6%.
 
-[Portfolio](https://github.com/MarceloF21) · [Research brief](docs/data/job_search_quant_2026-10.md) · [Results in JSON](docs/data/job_search_quant_2026-10.json) · [Wage calculations](job_search_quant/labour.py)
+[Portfolio](https://github.com/MarceloF21) · [Research brief](docs/data/toronto_labour_2026-10.md) · [Results in JSON](docs/data/toronto_labour_2026-10.json) · [Wage calculations](toronto_labour/labour.py)
 
 ## Wage clustering around Ontario’s October 1 increase
 
@@ -50,6 +50,6 @@ Run from the repository root with Python 3.10 or newer. The tests use local fixt
 
 ```bash
 python -m pip install -r requirements-dev.txt
-python -m pytest tests/test_labour.py
-python -m job_search_quant labour --months 2026-09 2026-10
+python -m pytest
+python -m toronto_labour labour --months 2026-09 2026-10
 ```
