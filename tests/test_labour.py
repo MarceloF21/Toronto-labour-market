@@ -2,9 +2,9 @@ import math
 
 import pytest
 
-from job_search_quant.benchmarks import Benchmark
-from job_search_quant.cli import main
-from job_search_quant.labour import (
+from toronto_labour.benchmarks import Benchmark
+from toronto_labour.cli import main
+from toronto_labour.labour import (
     commute_tax,
     hourly_wage,
     in_city,

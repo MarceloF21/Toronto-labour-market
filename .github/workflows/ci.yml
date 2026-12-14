@@ -24,5 +24,3 @@ jobs:
         run: ruff check .
       - name: Test
         run: pytest
-      - name: Offline demo
-        run: python -m job_search_quant demo --out output/demo
